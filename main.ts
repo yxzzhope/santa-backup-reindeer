@@ -1,22 +1,19 @@
-// Entry: one printed line, nothing else.
-// Santa's Backup Reindeer: The One-Line Naming Contest (make.fun)
-// The whole entry is the single line printed below (capped at 160 characters).
-//
-// Why "Standby" works: it is both a name and a job description. Standby
-// never leads the sleigh — he waits, ready, for 364 days of the year, on
-// call for the one night he might actually be needed. That patient,
-// slightly comic readiness is the joke and the character in a single word:
-// not the star, but the reindeer Santa can text when the star goes dark.
+// Standby is the reindeer nobody puts on a Christmas card.
+// His whole job is waiting by the phone for almost the entire year,
+// just in case the famous glowing nose has an off night and Santa
+// needs a substitute at the front of the sleigh. One short text is
+// all it would take to turn 364 quiet days into his big moment.
+
+const MAX_LINE_LENGTH = 160;
 
 const line =
   "Meet Standby, Santa's backup reindeer: 364 days on call for one text — 'Rudolph's nose is out.'";
 
 if (line.includes("\n")) {
-  console.error("Entry must be exactly one line.");
   process.exit(1);
 }
-if (line.length > 160) {
-  console.error(`Entry is ${line.length} characters; the cap is 160.`);
+
+if (line.length > MAX_LINE_LENGTH) {
   process.exit(1);
 }
 
