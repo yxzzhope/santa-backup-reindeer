@@ -1,20 +1,35 @@
-// Standby is the reindeer nobody puts on a Christmas card.
-// His whole job is waiting by the phone for almost the entire year,
-// just in case the famous glowing nose has an off night and Santa
-// needs a substitute at the front of the sleigh. One short text is
-// all it would take to turn 364 quiet days into his big moment.
+// Standby is Santa's backup reindeer: he spends 364 days on call,
+// waiting for the one text that would put him in the sleigh lineup —
+// "Rudolph's nose is out." The joke is that his whole year hinges on
+// a single unlikely failure of Rudolph's famously reliable nose.
+import { existsSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const MAX_LINE_LENGTH = 160;
+const MAX_ENTRY_LENGTH = 160;
 
 const line =
   "Meet Standby, Santa's backup reindeer: 364 days on call for one text — 'Rudolph's nose is out.'";
 
-if (line.includes("\n")) {
+// Guard: the entry must be exactly one line.
+if (line.includes("\n") || line.includes("\r")) {
+  console.error("Entry must not contain a newline.");
   process.exit(1);
 }
 
-if (line.length > MAX_LINE_LENGTH) {
+// Guard: keep the entry within the length limit.
+if (line.length > MAX_ENTRY_LENGTH) {
+  console.error(`Entry must be at most ${MAX_ENTRY_LENGTH} characters.`);
   process.exit(1);
 }
 
+// Print exactly one line to stdout.
 console.log(line);
+
+// Also write the same line plus a trailing newline to entry.txt in the
+// output directory: $MAKEFUN_OUTPUT_DIR if set, else /output if that
+// directory exists, else the current directory.
+const outputDir =
+  process.env.MAKEFUN_OUTPUT_DIR ||
+  (existsSync("/output") ? "/output" : process.cwd());
+
+writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
