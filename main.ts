@@ -1,3 +1,4 @@
+// Entry: one printed line, nothing else.
 // Santa's Backup Reindeer: The One-Line Naming Contest (make.fun)
 // The whole entry is the single line printed below (capped at 160 characters).
 //
